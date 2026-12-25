@@ -30,7 +30,7 @@ namespace AppComunicazioni.Service
             await smtp.ConnectAsync(emailSettings["MailServer"], emailSettings.GetValue<int>("MailPort"), SecureSocketOptions.SslOnConnect);
             //var Password = Environment.GetEnvironmentVariable("BREVO_PASS");
             await smtp.AuthenticateAsync(emailSettings["Sender"], emailSettings["Password"]);
-            await smtp.SendAsync(email);
+            await smtp.SendAsync(new MailKit.Net.Smtp.SmtpSendRequest(email));
             await smtp.DisconnectAsync(true);
         }
         public string FormatNote(string note)
