@@ -4,7 +4,6 @@ using AppComunicazioni.Properties;
 using AppComunicazioni.Service;
 using AppComunicazioni.Services;
 using Microsoft.EntityFrameworkCore;
-using OfficeOpenXml;
 using Serilog;
 using System.Globalization;
 
@@ -47,8 +46,7 @@ builder.Services.AddResponseCompression(options =>
     options.MimeTypes = new[] { "text/javascript", "text/css", "application/json" };
 });
 
-// api corretta per EPPlus 8+
-ExcelPackage.License.SetNonCommercialPersonal("Flavio Simeone"); // Sostituisci con il tuo nome reale
+ExcelService.ConfigureLicense();
 
 // Configurazione del contesto del database
 // Configurazione del contesto del database con logging

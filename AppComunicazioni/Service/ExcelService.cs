@@ -6,10 +6,11 @@ namespace AppComunicazioni.Service
 {
     public class ExcelService : IExcelService
     {
+        public static void ConfigureLicense() =>
+            ExcelPackage.License.SetNonCommercialPersonal("Flavio Simeone");
+
         public async Task<List<ComunicazioniDettaglio>> ProcessExcelFileAsync(IFormFile excelFile, int comunicazioneId)
         {
-            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
-
             var dettagliList = new List<ComunicazioniDettaglio>();
 
             using (var stream = new MemoryStream())
