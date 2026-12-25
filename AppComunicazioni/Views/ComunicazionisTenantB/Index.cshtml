@@ -1,5 +1,4 @@
 @model ComunicazioniViewModel
-@using AppComunicazioni.Interface
 @using AppComunicazioni.Models
 @using AppComunicazioni.Helpers
 
@@ -37,12 +36,3 @@
     <partial name="_Pagination" model="Model" />
 
 </div>
-
-@functions {
-    public string EncryptId(int id)
-    {
-        var encryptionService = (IEncryptionService)ViewContext.HttpContext.RequestServices.GetService(typeof(IEncryptionService));
-        return encryptionService.Encrypt(id.ToString());
-    }
-}
-

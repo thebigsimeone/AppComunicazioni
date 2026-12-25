@@ -58,7 +58,9 @@ public class CreateController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        if (!ModelState.IsValid)
+        var fileName = comunicazioniDTO.FileName;
+        if (!ModelState.IsValid || string.IsNullOrWhiteSpace(fileName) ||
+            comunicazioniDTO.Servizio is not ServizioType servizio || !Enum.IsDefined(servizio))
         {
             SetViewBagOptions();
             TempData["Message"] = "Errore: I dati inseriti non sono validi.";
@@ -77,7 +79,7 @@ public class CreateController : Controller
                     {
                         var comunicazioni = _mapper.Map<Comunicazioni>(comunicazioniDTO);
 
-                        var fileNameParts = CommunicationFileName.Split(comunicazioni.FileName ?? string.Empty);
+                        var fileNameParts = CommunicationFileName.Split(fileName);
                         var mandante = fileNameParts.FirstOrDefault(part =>
                             part.Equals("TENANT_B", StringComparison.OrdinalIgnoreCase) ||
                             part.Equals("TENANT_A", StringComparison.OrdinalIgnoreCase));
@@ -88,8 +90,7 @@ public class CreateController : Controller
                         }
 
                         comunicazioni.Fornitore = _fornitoreService.GetFornitoreByServizio(
-                            Enum.Parse<ServizioType>(comunicazioni.Servizio, true),
-                            comunicazioni.FileName).ToString();
+                            servizio, fileName).ToString();
 
                         comunicazioni.Notificato = false;
                         comunicazioni.Ritornato = false;

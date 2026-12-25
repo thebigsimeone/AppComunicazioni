@@ -271,7 +271,7 @@ public class SendMailService : ISendMailService
 
             foreach (var gruppo in ritorniPerFornitore)
             {
-                string nomeFornitore = gruppo.Key.ToString();
+                var nomeFornitore = string.IsNullOrWhiteSpace(gruppo.Key) ? "Non specificato" : gruppo.Key;
 
                 body.AppendLine($"<div class='fornitore-header'>🔹 {nomeFornitore}</div>");
                 body.AppendLine("<table>");

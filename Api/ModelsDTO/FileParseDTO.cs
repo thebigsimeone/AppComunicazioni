@@ -4,7 +4,7 @@ namespace Api.ModelsDTO
 {
     public class FileParsedDTO
     {
-        public string? FileName { get; set; }
+        public required string FileName { get; init; }
         public string? CodiceFornitore { get; set; }
         public string? Mandante { get; set; }
         public ServizioType Servizio { get; set; }

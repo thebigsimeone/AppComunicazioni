@@ -30,6 +30,7 @@ builder.Services.AddDbContext<ComDbContext>(options =>
 
 builder.Services.AddControllers();
 
+ExcelService.ConfigureLicense();
 builder.Services.AddScoped<IExcelService, ExcelService>();
 builder.Services.AddScoped<IFornitoreService, FornitoreService>();
 

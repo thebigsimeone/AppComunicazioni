@@ -18,8 +18,19 @@ namespace AppComunicazioni.Service
         public async Task SendEmailAsync(string to, string subject, string body)
         {
             var emailSettings = _configuration.GetSection("EmailSettings");
-            var email = new MimeMessage();
-            email.From.Add(new MailboxAddress(emailSettings["SenderName"], emailSettings["Sender"]));
+            string RequiredSetting(string key)
+            {
+                var value = emailSettings[key];
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new InvalidOperationException($"Configurazione mancante o vuota: EmailSettings:{key}.");
+                return value;
+            }
+
+            var sender = RequiredSetting("Sender");
+            var host = RequiredSetting("MailServer");
+            var password = RequiredSetting("Password");
+            using var email = new MimeMessage();
+            email.From.Add(new MailboxAddress(emailSettings["SenderName"], sender));
             email.To.Add(MailboxAddress.Parse(to));
             email.Subject = subject;
             var builder = new BodyBuilder { HtmlBody = body };
@@ -27,9 +38,8 @@ namespace AppComunicazioni.Service
 
             using var smtp = new SmtpClient();
 
-            await smtp.ConnectAsync(emailSettings["MailServer"], emailSettings.GetValue<int>("MailPort"), SecureSocketOptions.SslOnConnect);
-            //var Password = Environment.GetEnvironmentVariable("BREVO_PASS");
-            await smtp.AuthenticateAsync(emailSettings["Sender"], emailSettings["Password"]);
+            await smtp.ConnectAsync(host, emailSettings.GetValue<int>("MailPort"), SecureSocketOptions.SslOnConnect);
+            await smtp.AuthenticateAsync(sender, password);
             await smtp.SendAsync(new MailKit.Net.Smtp.SmtpSendRequest(email));
             await smtp.DisconnectAsync(true);
         }

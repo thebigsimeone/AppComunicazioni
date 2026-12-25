@@ -114,10 +114,10 @@ public class FiltroComunicazioniService : IFiltroComunicazioniService
             var trimmedSearchTerm = searchTerm.Trim();
             query = query.Where(x =>
                 (x.FileName != null && x.FileName.Contains(trimmedSearchTerm)) ||
-                x.Dettagli.Any(d =>
+                (x.Dettagli != null && x.Dettagli.Any(d =>
                     (d.Protocollo != null && d.Protocollo.Contains(trimmedSearchTerm)) ||
                     (d.CodiceFiscale != null && d.CodiceFiscale.Contains(trimmedSearchTerm))
-                )
+                ))
             );
         }
         return query;
