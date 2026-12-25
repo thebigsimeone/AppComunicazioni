@@ -11,7 +11,7 @@ namespace AppComunicazioni.Interface
             string searchTerm,
             DateTime? startDate,
             DateTime? endDate,
-            string codCor,
+            string? codCor,
             string servizio,
             DateTime? monthYear,
             string sortField,
